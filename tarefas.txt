@@ -1,0 +1,17 @@
+===== LISTA DE TAREFAS =====
+1. Compras no mercado
+   Criada em: 30/10/2025 10:21:22
+   Status: Pendente
+
+2. Farmácia
+   Criada em: 30/10/2025 10:21:27
+   Status: Pendente
+
+3. Ir a academia
+   Criada em: 30/10/2025 10:22:28
+   Status: Pendente
+
+4. Aprender Kotlin
+   Criada em: 30/10/2025 10:22:33
+   Status: Concluída em: 30/10/2025 10:22:33
+

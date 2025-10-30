@@ -9,7 +9,7 @@ data class Tarefa(
     val dataCriacao: String = obterDataHoraAtual(),
     var dataConclusao: String? = null
 )
-// Função para gerar data e hora formatadas
+//Função para gerar data e hora formatadas
 fun obterDataHoraAtual(): String {
     val formato = SimpleDateFormat("dd/MM/yyyy HH:mm:ss")
     return formato.format(Date())
@@ -41,6 +41,7 @@ class ListaDeTarefas {
         val tarefa = tarefas.find { it.id == id }
         if (tarefa != null) {
             tarefa.concluida = true
+            tarefa.dataConclusao = obterDataHoraAtual()
             println("> Tarefa \"${tarefa.descricao}\" marcada como concluída!")
         } else {
             println("> Tarefa com ID $id não encontrada.")
@@ -56,14 +57,14 @@ class ListaDeTarefas {
         }
     }
 
-    // Função para salvar todas as tarefas em arquivo .txt
+    //Função para salvar todas as tarefas em arquivo .txt
     fun salvarEmArquivoTxt() {
         val conteudo = buildString {
             appendLine("===== LISTA DE TAREFAS =====")
             for (tarefa in tarefas) {
                 appendLine("${tarefa.id}. ${tarefa.descricao}")
                 appendLine("   Criada em: ${tarefa.dataCriacao}")
-                appendLine("   Status: ${if (tarefa.concluida) "Concluída em: ${tarefa.dataCriacao}" else "Pendente"}")
+                appendLine("   Status: ${if (tarefa.concluida) "Concluída" else "Pendente"}")
                 if (tarefa.dataConclusao != null)
                     appendLine("   Concluída em: ${tarefa.dataConclusao}")
                 appendLine()
